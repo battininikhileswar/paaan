@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameArena - Tournament Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="loader-inner"></div>
+        </div>
+        <span class="loading-text">Loading Arena...</span>
+    </div>
+
+    <div class="theme-toggle">
+        <button id="themeToggle" class="theme-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <span class="logo-text">GameArena</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="tournaments">
+                    <i class="fas fa-trophy"></i>
+                    <span>Tournaments</span>
+                </a>
+                <a href="#" class="nav-item" data-section="teams">
+                    <i class="fas fa-users"></i>
+                    <span>Teams</span>
+                </a>
+                <a href="#" class="nav-item" data-section="leaderboard">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="schedule">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Schedule</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-mini">
+                    <div class="avatar-small">
+                        <img src="https://ui-avatars.com/api/?name=Pro+Gamer&background=0D8ABC&color=fff&size=40" alt="User">
+                    </div>
+                    <div class="user-info-small">
+                        <span class="user-name-small">ProGamer_2024</span>
+                        <span class="user-rank">
+                            <i class="fas fa-star"></i> Diamond
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search tournaments, teams...">
+                    </div>
+                </div>
+
+                <div class="navbar-right">
+                    <button class="nav-icon-btn notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="profile-avatar" id="profileAvatar">
+                        <img src="https://ui-avatars.com/api/?name=Pro+Gamer&background=0D8ABC&color=fff&size=40" alt="Profile">
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-content" id="dashboardContent">
+                <section class="content-section active" id="dashboard">
+                    <div class="section-header">
+                        <h1 class="section-title">Dashboard</h1>
+                        <p class="section-subtitle">Welcome back, Champion!</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon teams-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" data-target="248">0</span>
+                                <span class="stat-label">Total Teams</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>12%</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon matches-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" data-target="1847">0</span>
+                                <span class="stat-label">Total Matches</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>24%</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon prize-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" data-target="125000">0</span>
+                                <span class="stat-label">Prize Pool ($)</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>8%</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon players-icon">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" data-target="3847">0</span>
+                                <span class="stat-label">Active Players</span>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>15%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="live-match-card glass-card">
+                            <div class="live-badge">
+                                <span class="live-dot"></span>
+                                LIVE NOW
+                            </div>
+                            <h3 class="live-title">Championship Finals</h3>
+                            <div class="live-teams">
+                                <div class="live-team">
+                                    <div class="team-logo">
+                                        <img src="https://ui-avatars.com/api/?name=Team+Alpha&background=ff006e&color=fff&size=60" alt="Alpha">
+                                    </div>
+                                    <span class="team-name">Team Alpha</span>
+                                </div>
+                                <div class="vs-badge">VS</div>
+                                <div class="live-team">
+                                    <div class="team-logo">
+                                        <img src="https://ui-avatars.com/api/?name=Omega+Squad&background=3a86ff&color=fff&size=60" alt="Omega">
+                                    </div>
+                                    <span class="team-name">Omega Squad</span>
+                                </div>
+                            </div>
+                            <div class="live-score">
+                                <span class="score">2</span>
+                                <span class="score-separator">-</span>
+                                <span class="score">1</span>
+                            </div>
+                            <div class="live-viewers">
+                                <i class="fas fa-eye"></i>
+                                <span>12.5K watching</span>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions glass-card">
+                            <h3 class="card-title">Quick Actions</h3>
+                            <div class="action-buttons">
+                                <button class="action-btn create-tournament">
+                                    <i class="fas fa-plus"></i>
+                                    <span>Create Tournament</span>
+                                </button>
+                                <button class="action-btn join-team">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Join Team</span>
+                                </button>
+                                <button class="action-btn view-rules">
+                                    <i class="fas fa-book"></i>
+                                    <span>Game Rules</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section" id="tournaments">
+                    <div class="section-header">
+                        <h1 class="section-title">Tournaments</h1>
+                        <p class="section-subtitle">Join competitive tournaments and win prizes!</p>
+                    </div>
+
+                    <div class="filter-bar">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="live">Live</button>
+                        <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+
+                    <div class="tournaments-grid" id="tournamentsGrid">
+                    </div>
+                </section>
+
+                <section class="content-section" id="teams">
+                    <div class="section-header">
+                        <h1 class="section-title">Teams</h1>
+                        <p class="section-subtitle">Browse and manage your teams</p>
+                    </div>
+
+                    <div class="teams-grid" id="teamsGrid">
+                    </div>
+                </section>
+
+                <section class="content-section" id="leaderboard">
+                    <div class="section-header">
+                        <h1 class="section-title">Leaderboard</h1>
+                        <p class="section-subtitle">Top performing teams ranked by performance</p>
+                    </div>
+
+                    <div class="leaderboard-container glass-card">
+                        <table class="leaderboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Team</th>
+                                    <th>Matches</th>
+                                    <th>Wins</th>
+                                    <th>Points</th>
+                                    <th>Win Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboardBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="content-section" id="schedule">
+                    <div class="section-header">
+                        <h1 class="section-title">Match Schedule</h1>
+                        <p class="section-subtitle">Upcoming matches and events</p>
+                    </div>
+
+                    <div class="schedule-timeline" id="scheduleTimeline">
+                    </div>
+                </section>
+
+                <section class="content-section" id="settings">
+                    <div class="section-header">
+                        <h1 class="section-title">Settings</h1>
+                        <p class="section-subtitle">Customize your experience</p>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="settings-card glass-card">
+                            <h3 class="card-title">Appearance</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Dark Mode</span>
+                                    <span class="setting-desc">Enable dark theme for the interface</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="darkModeToggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Animations</span>
+                                    <span class="setting-desc">Enable smooth animations and transitions</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="animationsToggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-card glass-card">
+                            <h3 class="card-title">Notifications</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Match Alerts</span>
+                                    <span class="setting-desc">Get notified when matches start</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Tournament Updates</span>
+                                    <span class="setting-desc">Receive tournament news and updates</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Team Invitations</span>
+                                    <span class="setting-desc">Get notified for team requests</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-card glass-card">
+                            <h3 class="card-title">Account</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Email Notifications</span>
+                                    <span class="setting-desc">Receive updates via email</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Two-Factor Auth</span>
+                                    <span class="setting-desc">Add extra security to your account</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
